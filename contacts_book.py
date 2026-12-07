@@ -16,7 +16,7 @@ try:
 except FileNotFoundError:
     print("no saved conatcts yet")
 while True:
-    name = input("name (q to quit): ")
+    name = input("name (q to quit): ").strip().lower()
     if name == "q":
         break
     phone = input("phone: ")
@@ -27,10 +27,11 @@ while True:
 
 for name, phone in contacts.items():
     print(name, ":" , phone)
-search = input("search for name:")
+
+search = input("search for name:").strip().lower()
 print(search_contact(search))
 print("total contacts:", len(contacts))
-remove = input("name to delete:")
+remove = input("name to delete:").strip().lower()
 if remove in contacts:
    del contacts[remove]
    print("deleted")
